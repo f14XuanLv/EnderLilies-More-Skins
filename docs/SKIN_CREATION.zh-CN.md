@@ -100,14 +100,16 @@ EnderLilies-More-Skins/
 
 ### 步骤 4：打包与测试
 1. 双击运行 [`Scripts/package.bat`](/Scripts/package.bat) 进行资产打包。
-2. 打包完成后，将生成的 `LogicMods` 文件夹内的 `.pak`, `.ucas`, `.utoc` 文件复制到游戏的对应 Paks 目录（详见主页 README 安装步骤）。
+2. 按[安装说明](../README.zh-CN.md)安装 UE4SS v4.0.0 和 Lua 模组，将构建生成的 `LogicMods/` 文件夹复制到 `EnderLilies/Content/Paks/`。
 3. 启动游戏，使用 `Alt + 数字键` 实时检视您的创作成果。
 
 ---
 
 ## 🔧 进阶：自定义皮肤层级 (DefaultSkins.json)
 
-如果您制作了高级皮肤（如 `p0008_Lily`），并希望在游戏中默认激活您在 Spine 中新建的皮肤层（Skin Layers），您可以在该资产目录下放置一个 `DefaultSkins.json` 文件：
+以[圣诞莉莉](../ExtendSkins/p0008_Lily/)为例，图集首页引用 `p0008_Lily.png`，图集中的区域路径和骨架中的对应路径使用相同的编号。制作新皮肤时，请从 `p0009_Lily` 开始，并同步修改 Spine 内的皮肤名、附件路径和导出文件名。
+
+如需默认激活额外的皮肤层，可以在资产目录下添加 `DefaultSkins.json`。以下示例在圣诞装的三层基础上增加一层。
 
 ```json
 {

@@ -38,11 +38,6 @@ E_Air Slot 映射：
 
 local Basic = {}
 
-local toolkitPath = "Mods/ParticleSystemManager/Scripts/?.lua"
-if not string.find(package.path, toolkitPath, 1, true) then
-    package.path = package.path .. ";" .. toolkitPath
-end
-
 local PSM = require("ParticleSystemManager")
 
 -- ==================== 持久化粒子系统对象 ====================

@@ -60,6 +60,12 @@
 *   **修改实现**：在 `SkeletonBinary.cpp` 和 `SkeletonJson.cpp` 中注释掉了版本号校验逻辑。
 *   **结果**：**实现了对 3.8.75 资产的向下兼容**。本 SDK 认为创作自由高于版本限制，创作者可以使用社区最普及的工具进行模组开发。
 
+## 6. 在游戏中刷新皮肤
+
+[SwitchSkinMod](../Mods/SwitchSkinMod/Scripts/main.lua) 使用当前玩家控制器的 `RefreshPawnSpineData()`。莉莉通过 `SetSpineData` 应用数据表中的整行配置，刷新动作和光源。直接调用 `ReplaceSpineData` 会跳过后两步。
+
+原版 `SetSkinLevel` 会将大于 10 的值限制为 10。两件外观遗物使用 `SetSkinLevelOverride(0, true)` 和 `SetSkinLevelOverride(11, true)`，覆盖值上限为 11，重生时会被清除。切换到第 11 行及以上时，脚本写入 `SkinLevel` 后主动调用控制器刷新。第 11 行使用 `MI_LilyLight6`，第 12、13 行使用 `MI_LilyLight1`。
+
 ---
 
 ### 技术总结

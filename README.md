@@ -10,37 +10,54 @@ This mod provides a powerful skin switching system for ENDER LILIES: Quietus of 
 
 <img src="docs/images/gif/switch_skin_while_atacking.gif" height="400">
 
-<img src="docs/images/gif/Lily_Nekomimi.gif" height="300">
+<img src="docs/images/gif/Lily_Nekomimi.gif" height="300"> <img src="docs/images/gif/Lily_Christmas.gif" height="300" alt="Christmas Lily in-game preview">
 
 ---
 
 ## ⬇️ Download and Installation
 
-### 1. Get Resources
-Go to the [Releases](https://github.com/f14XuanLv/EnderLilies-More-Skins/releases) page to download the following two archives:
-*   `UE4SS_For_More_Skins_Mod.zip` (Core injection tool)
-*   `LogicMods.zip` (Mod logic assets)
+Download the official [UE4SS_v4.0.0.zip](https://github.com/UE4SS-RE/RE-UE4SS/releases/download/v4.0.0/UE4SS_v4.0.0.zip) and get `Mods_v1.1.0.zip` and `LogicMods_v1.1.0.zip` from the same [More Skins release](https://github.com/f14XuanLv/EnderLilies-More-Skins/releases/tag/v1.1.0).
 
-### 2. Installation Steps
-1.  **Install UE4SS**:
-    *   Extract `UE4SS_For_More_Skins_Mod.zip`.
-    *   Place all extracted files (`Mods/`, `dwmapi.dll`, `UE4SS-settings.ini`, etc.) into the game's runtime directory:
-        `ENDER LILIES/EnderLilies/Binaries/Win64/`
-    *   Result shown below:
-    *   ![UE4SS Installation Result](docs/images/install_ue4ss.png)
-2.  **Install Logic Assets**:
-    *   Create a new folder named `LogicMods` in the game content directory `ENDER LILIES/EnderLilies/Content/Paks/`.
-    *   Extract `LogicMods.zip` and place all the `.pak`, `.ucas`, `.utoc` files into this `LogicMods` folder.
-    *   Result shown below:
-    *   ![LogicMods Installation Result](docs/images/install_paks.png)
+> [!NOTE]
+> Upgrading from the old bundled loader? Close the game and move the old `UE4SS.dll`, `UE4SS-settings.ini`, `dwmapi.dll` and `Mods/` out of `Win64` to a backup outside the game folder. Keep any other mods in the backup until you migrate them following their own instructions.
+
+In Steam, right-click ENDER LILIES, choose *Manage → Browse local files* and open `ENDER LILIES/EnderLilies/`. All paths below start there.
+
+1. **Install UE4SS.** Extract `UE4SS_v4.0.0.zip` into `Binaries/Win64/`. Check that `dwmapi.dll` and the `ue4ss/` folder sit next to the game executable.
+2. **Install the Lua scripts.** Extract `Mods_v1.1.0.zip` into `Binaries/Win64/ue4ss/` and merge the two `Mods/` folders. Each of the three mods ships with an `enabled.txt` file. Keep your existing `mods.txt` and check that `BPModLoaderMod` and `BPML_GenericFunctions` are both set to `1` if you changed the defaults. The scripts are also available in [Mods/](Mods/).
+3. **Install the skin assets.** Place the `LogicMods/` folder from `LogicMods_v1.1.0.zip` in `Content/Paks/`. When updating, replace all nine matching files and leave other mods in place.
+
+Check the folder layout below. Each asset group contains three files with the extensions `.pak`, `.ucas` and `.utoc`.
+
+```text
+ENDER LILIES/EnderLilies/
+├── Binaries/Win64/
+│   ├── EnderLiliesSteam-Win64-Shipping.exe
+│   ├── dwmapi.dll
+│   └── ue4ss/
+│       ├── UE4SS.dll
+│       ├── UE4SS-settings.ini
+│       └── Mods/
+│           ├── mods.txt
+│           ├── SwitchSkinMod/
+│           ├── ParticleSystemManager/
+│           └── AbilitiesMod/
+└── Content/Paks/LogicMods/
+    ├── EnderLilies_More_Skins_Mod.{pak,ucas,utoc}
+    ├── EnderLilies_More_Skins_Mod_Chunk3_0_P.{pak,ucas,utoc}
+    └── EnderLilies_More_Skins_Mod_Chunk4_0_P.{pak,ucas,utoc}
+```
+
+Once you can control Lily, press **`Alt + 8`** to try the Christmas outfit.
 
 ---
 
 ## 🎭 Skin Preview & Controls
 
-After installing the mod, you can switch skins in real-time using **`Alt + Number/Letter Keys`** at any time in the game.
+Press **`Alt + a number or letter`** to switch skins. Press the same shortcut again to cycle through that skin's variants.
+
 > [!IMPORTANT]
-> **Variant Cycling**: If a number contains multiple styles (variants), **pressing the same hotkey repeatedly** will cycle through the variants in that group (e.g., press `Alt+1` for base style, press `Alt+1` again for variant).
+> Switching skins, cycling variants or entering Ghost Mode automatically unequips Lost Heirloom and Blighted Phantom if equipped. Both stay in your inventory. Other relics remain equipped.
 
 ### 1. Original Blighted Stages
 These skins are based on Lily's blighted progression in the game story.
@@ -60,7 +77,7 @@ Extended skins with independent skeletons and animation capabilities created thr
 | ID | Hotkey | Base Preview | Additional Variants |
 | :--- | :--- | :---: | :--- |
 | **p0007** | `Alt + 7` | <img src="docs/images/p0007_Lily/p0007_Lily-locomotion-idle_0.png" height="200"> | <img src="docs/images/p0007_Lily/p0007_1_Lily-locomotion-idle_0.png" height="200"> <img src="docs/images/p0007_Lily/p0007_2_Lily-locomotion-idle_0.png" height="200"> |
-| **p0008~**| `Alt + 8~` | (To be expanded) | `-` |
+| **p0008** | `Alt + 8` | <img src="docs/images/p0008_Lily/p0008_Lily-locomotion-idle_0.png" alt="Christmas Lily" height="200"> | `-` |
 
 ### 3. Special Mode
 

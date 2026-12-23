@@ -60,6 +60,12 @@ This document records the deep customizations made to the official Spine Runtime
 *   **Implementation**: Commented out version validation logic in `SkeletonBinary.cpp` and `SkeletonJson.cpp`.
 *   **Result**: **Achieved backward compatibility with 3.8.75 assets**. This SDK believes creative freedom is more important than version restrictions, allowing creators to use the most popular community tools for mod development.
 
+## 6. Refreshing the player skin
+
+[SwitchSkinMod](../Mods/SwitchSkinMod/Scripts/main.lua) uses the current player's `RefreshPawnSpineData()`. Lily's `SetSpineData` applies the complete data table row, refreshes the current animation and sets the light material. Calling `ReplaceSpineData` directly skips the last two steps.
+
+The game caps `SetSkinLevel` at 10. Lost Heirloom and Blighted Phantom call `SetSkinLevelOverride(0, true)` and `SetSkinLevelOverride(11, true)` respectively. The override caps at 11 and clears on respawn. For rows 11 and above, the script writes `SkinLevel` and asks the controller to refresh. Row 11 uses `MI_LilyLight6`. Rows 12 and 13 use `MI_LilyLight1`.
+
 ---
 
 ### Technical Summary

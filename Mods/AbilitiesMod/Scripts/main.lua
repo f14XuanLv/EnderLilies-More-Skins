@@ -1,10 +1,9 @@
 print("[AbilitiesMod] Script Loaded")
 
--- 1. 统一配置工具包路径
-local toolkitPath = "Mods/ParticleSystemManager/Scripts/?.lua"
-if not string.find(package.path, toolkitPath, 1, true) then
-    package.path = package.path .. ";" .. toolkitPath
-end
+-- UE4SS v4 loads main.lua by absolute path. Resolve the sibling mod from it.
+local source = debug.getinfo(1, "S").source
+local modsDir = assert(source:match("^@(.+[/\\])AbilitiesMod[/\\]"), "Cannot locate the UE4SS Mods directory")
+package.path = package.path .. ";" .. modsDir .. "ParticleSystemManager/Scripts/?.lua"
 
 -- 2. 引入各个角色的技能模块
 local S5030_Sp = require("S5030.Sp")

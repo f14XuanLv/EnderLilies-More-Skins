@@ -37,7 +37,7 @@ git clone https://github.com/f14XuanLv/EnderLilies-More-Skins.git
 
 ## 三、 快速上手：构建与初始化
 
-在配置好引擎路径后，请按照以下顺序执行。本项目已内置修复兼容性问题的定制版 UE4SS，无需额外安装。
+配置好引擎路径后，按以下顺序构建。构建资源只需 UE 4.26.2。进游戏测试时，请按[安装说明](../README.zh-CN.md)安装官方 [UE4SS v4.0.0](https://github.com/UE4SS-RE/RE-UE4SS/releases/download/v4.0.0/UE4SS_v4.0.0.zip) 和仓库中的 [Lua 模组](../Mods/)。
 
 ### 1. 验证工程开启
 *   **动作**：双击项目根目录下的 [`EnderLilies.uproject`](/EnderLilies.uproject)。
@@ -69,9 +69,11 @@ git clone https://github.com/f14XuanLv/EnderLilies-More-Skins.git
 *   [ ] 文件夹内包含对应的 `.pak`、`.ucas` 与 `.utoc` 文件。
 
 ### 2. 加载器环境 (UE4SS)
-*   [ ] `UE4SS_For_More_Skins_Mod/` 文件夹在克隆项目后即刻存在。
-*   [ ] 内部包含核心定制组件：`dwmapi.dll`、`UE4SS.dll`、`UE4SS-settings.ini`。
-*   [ ] 具体的版本溯源信息见内部的 [`UE4SS_VERSION.md`](/UE4SS_For_More_Skins_Mod/UE4SS_VERSION.md)。
+*   [ ] 游戏目录 `EnderLilies/Binaries/Win64/` 下有 `dwmapi.dll` 和 `ue4ss/UE4SS.dll`。
+*   [ ] 将仓库 [`Mods/`](../Mods/) 中的 `SwitchSkinMod`、`ParticleSystemManager`、`AbilitiesMod` 复制到 `Win64/ue4ss/Mods/`，保留各自的 `enabled.txt`。
+*   [ ] 将本次构建的 `LogicMods/` 复制到 `EnderLilies/Content/Paks/`。进入游戏后按 `Alt + 8` 可切换到圣诞莉莉。
+
+> `BPModLoaderMod` 会尝试为每个 `.pak` 加载一个 `ModActor`。如果日志只对 `Chunk3_0_P` 和 `Chunk4_0_P` 提示 `ModClass ... is not valid`，可忽略这两条提示。这两组文件只包含数据表和技能资源。主包应有 `Actor: ModActor_C` 加载记录。
 
 ### 3. 数据校验 (DataTable)
 *   [ ] `Content/_Zenith/Gameplay/Data/DT_SpineData_p0000.uasset` 已根据 `ExtendSkins` 内容完成自动更新。

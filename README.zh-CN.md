@@ -10,37 +10,54 @@
 
 <img src="docs/images/gif/switch_skin_while_atacking.gif" height="400">
 
-<img src="docs/images/gif/Lily_Nekomimi.gif" height="300">
+<img src="docs/images/gif/Lily_Nekomimi.gif" height="300"> <img src="docs/images/gif/Lily_Christmas.gif" height="300" alt="圣诞莉莉游戏内预览">
 
 ---
 
 ## ⬇️ 下载与安装
 
-### 1. 获取资源
-前往 [Releases](https://github.com/f14XuanLv/EnderLilies-More-Skins/releases) 页面下载以下两个压缩包：
-*   `UE4SS_For_More_Skins_Mod.zip` (核心注入工具)
-*   `LogicMods.zip` (模组逻辑资产)
+下载官方 [UE4SS_v4.0.0.zip](https://github.com/UE4SS-RE/RE-UE4SS/releases/download/v4.0.0/UE4SS_v4.0.0.zip)，再从本模组的 [Releases](https://github.com/f14XuanLv/EnderLilies-More-Skins/releases/tag/v1.1.0) 下载同一版本的 `Mods_v1.1.0.zip` 和 `LogicMods_v1.1.0.zip`。
 
-### 2. 安装步骤
-1.  **安装 UE4SS**：
-    *   解压 `UE4SS_For_More_Skins_Mod.zip`。
-    *   将解压出的所有文件（`Mods/`, `dwmapi.dll`, `UE4SS-settings.ini` 等）放入游戏的运行目录：
-        `ENDER LILIES/EnderLilies/Binaries/Win64/`
-    *   效果如下图：
-    *   ![UE4SS 安装效果](docs/images/install_ue4ss.png)
-2.  **安装逻辑资产**：
-    *   在游戏内容目录 `ENDER LILIES/EnderLilies/Content/Paks/` 下新建一个名为 `LogicMods` 的文件夹。
-    *   解压 `LogicMods.zip`，将得到的 `.pak`, `.ucas`, `.utoc` 文件全部放入该 `LogicMods` 文件夹中。
-    *   效果如下图：
-    *   ![LogicMods 安装效果](docs/images/install_paks.png)
+> [!NOTE]
+> 旧版用户请先退出游戏，把 `Win64` 下旧版的 `UE4SS.dll`、`UE4SS-settings.ini`、`dwmapi.dll` 和 `Mods/` 移到游戏目录外备份。若装有其他模组，请保留备份，按各自的安装说明迁移。
+
+在 Steam 中右键点击《终焉之莉莉》，选择「管理 → 浏览本地文件」，打开 `ENDER LILIES/EnderLilies/`。以下路径都从这里开始。
+
+1. **安装 UE4SS**。将 `UE4SS_v4.0.0.zip` 解压到 `Binaries/Win64/`，确保 `dwmapi.dll` 和 `ue4ss/` 与游戏的运行程序同级。
+2. **安装 Lua 脚本**。把 `Mods_v1.1.0.zip` 直接解压到 `Binaries/Win64/ue4ss/`，将其中的 `Mods/` 与现有目录合并。三个模组各带一个 `enabled.txt`，无需覆盖 `mods.txt`。若之前改过配置，请确认 `BPModLoaderMod` 和 `BPML_GenericFunctions` 均为 `1`。脚本源码见 [Mods/](Mods/)。
+3. **安装皮肤资源**。将 `LogicMods_v1.1.0.zip` 中的 `LogicMods/` 放到 `Content/Paks/` 下。更新时替换全部 9 个同名文件，保留其他模组的文件。
+
+安装后可按下方目录树检查文件。每组资源都包含 `.pak`、`.ucas` 和 `.utoc` 三个文件。
+
+```text
+ENDER LILIES/EnderLilies/
+├── Binaries/Win64/
+│   ├── EnderLiliesSteam-Win64-Shipping.exe
+│   ├── dwmapi.dll
+│   └── ue4ss/
+│       ├── UE4SS.dll
+│       ├── UE4SS-settings.ini
+│       └── Mods/
+│           ├── mods.txt
+│           ├── SwitchSkinMod/
+│           ├── ParticleSystemManager/
+│           └── AbilitiesMod/
+└── Content/Paks/LogicMods/
+    ├── EnderLilies_More_Skins_Mod.{pak,ucas,utoc}
+    ├── EnderLilies_More_Skins_Mod_Chunk3_0_P.{pak,ucas,utoc}
+    └── EnderLilies_More_Skins_Mod_Chunk4_0_P.{pak,ucas,utoc}
+```
+
+进入可操作莉莉的场景后，按 **`Alt + 8`** 切换到圣诞装。
 
 ---
 
 ## 🎭 皮肤预览与操作 (Skin Preview & Controls)
 
-安装模组后，你可以在游戏内随时通过 **`Alt + 数字/字母键`** 实时切换皮肤。
+进入游戏后，按 **`Alt + 数字/字母键`** 切换皮肤。重复按同一快捷键可循环切换该组的变体。
+
 > [!IMPORTANT]
-> **变体循环切换**：若某个编号包含多个样式（变体），**连续按下相同的快捷键**即可在该组变体中循环切换（例如：按 `Alt+1` 切换基础款，再次按 `Alt+1` 切换变体）。
+> 换肤、切换变体或进入幽灵模式时，会自动卸下已装备的「曾经失去的东西」和「污秽的幻影」。两件遗物仍留在背包中，其他遗物不受影响。
 
 ### 1. 原版阶段皮肤 (Blighted Stages)
 这些皮肤基于莉莉在游戏剧情中的秽鬼化进程。
@@ -60,7 +77,7 @@
 | 编号 | 快捷键 | 基础预览 (Base) | 附加变体 (Variants) |
 | :--- | :--- | :---: | :--- |
 | **p0007** | `Alt + 7` | <img src="docs/images/p0007_Lily/p0007_Lily-locomotion-idle_0.png" height="200"> | <img src="docs/images/p0007_Lily/p0007_1_Lily-locomotion-idle_0.png" height="200"> <img src="docs/images/p0007_Lily/p0007_2_Lily-locomotion-idle_0.png" height="200"> |
-| **p0008~**| `Alt + 8~` | (待扩展) | `-` |
+| **p0008** | `Alt + 8` | <img src="docs/images/p0008_Lily/p0008_Lily-locomotion-idle_0.png" alt="圣诞莉莉" height="200"> | `-` |
 
 ### 3. 特殊模式 (Special Mode)
 

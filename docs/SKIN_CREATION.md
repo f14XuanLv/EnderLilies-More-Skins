@@ -100,14 +100,16 @@ Place the prepared `.png` or triple set files in the `ExtendSkins/` correspondin
 
 ### Step 4: Package and Test
 1. Double-click to run [`Scripts/package.bat`](/Scripts/package.bat) for asset packaging.
-2. After packaging is complete, copy the `.pak`, `.ucas`, `.utoc` files from the generated `LogicMods` folder to the game's corresponding Paks directory (see main README installation steps).
+2. Follow the [installation guide](../README.md) to install UE4SS v4.0.0 and the Lua mods. Copy the generated `LogicMods/` folder into `EnderLilies/Content/Paks/`.
 3. Launch the game and use `Alt + Number Keys` to view your creations in real-time.
 
 ---
 
 ## 🔧 Advanced: Custom Skin Layers (DefaultSkins.json)
 
-If you've created advanced skins (e.g., `p0008_Lily`) and want to activate the skin layers you created in Spine by default in the game, you can place a `DefaultSkins.json` file in that asset directory:
+In [Christmas Lily](../ExtendSkins/p0008_Lily/), the atlas page references `p0008_Lily.png` and the region paths match the attachment paths in the skeleton. For a new skin, start with `p0009_Lily` and update the Spine skin name, attachment paths and export filenames together.
+
+To activate additional skin layers by default, place a `DefaultSkins.json` in the asset folder. This example adds one layer to the three used by Christmas Lily.
 
 ```json
 {

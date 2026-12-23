@@ -149,7 +149,7 @@ def validate_structure():
 
     return simple_extensions, advanced_bases, advanced_extensions
 
-def import_texture(png_path, dest_folder, asset_name):
+def import_texture(png_path, dest_folder, asset_name, *, advanced=False):
     """General texture import function"""
     task = unreal.AssetImportTask()
     task.set_editor_property('filename', png_path)
@@ -164,6 +164,9 @@ def import_texture(png_path, dest_folder, asset_name):
     asset_path = dest_folder + asset_name
     texture = unreal.load_asset(asset_path)
     if texture:
+        if advanced:
+            # Keep RGBA8 even for power-of-two atlases, which UE otherwise cooks as DXT5.
+            texture.set_editor_property("compression_settings", unreal.TextureCompressionSettings.TC_EDITOR_ICON)
         texture.set_editor_property("mip_gen_settings", unreal.TextureMipGenSettings.TMGS_NO_MIPMAPS)
         texture.set_editor_property("lod_group", unreal.TextureGroup.TEXTUREGROUP_CHARACTER)
         unreal.EditorAssetLibrary.save_asset(asset_path)
@@ -594,7 +597,7 @@ if __name__ == "__main__":
         dest_tex = dest_root + "Textures/"
         
         # Import texture
-        import_texture(info['png'], dest_tex, base_name)
+        import_texture(info['png'], dest_tex, base_name, advanced=True)
         # Import Spine (will call modified C++ Factory to merge into dest_root/base_name.uasset)
         import_spine_assets(info['skel'], info['atlas'], dest_root, base_name)
         
@@ -611,7 +614,7 @@ if __name__ == "__main__":
         dest = f"/Game/_Zenith/Characters/{base_name}/Textures/"
         folder_path = os.path.join(EXTEND_SKINS_ROOT, base_name)
         for png in png_list:
-            import_texture(os.path.join(folder_path, png), dest, png.replace(".png", ""))
+            import_texture(os.path.join(folder_path, png), dest, png.replace(".png", ""), advanced=True)
 
     # 4. Update DataTable (only for advanced base skins)
     update_data_table(adv_bases.keys())

@@ -37,7 +37,7 @@ To enable automation scripts, you must associate your Unreal Engine installation
 
 ## III. Quick Start: Build and Initialize
 
-After configuring the engine path, please execute in the following order. This project has built-in customized UE4SS that fixes compatibility issues, no additional installation needed.
+After configuring the engine path, follow the steps below to build the assets with UE 4.26.2. For in-game testing, follow the [installation guide](../README.md) to install the official [UE4SS v4.0.0](https://github.com/UE4SS-RE/RE-UE4SS/releases/download/v4.0.0/UE4SS_v4.0.0.zip) and the [Lua mods](../Mods/).
 
 ### 1. Verify Project Launch
 *   **Action**: Double-click [`EnderLilies.uproject`](/EnderLilies.uproject) in the project root directory.
@@ -69,9 +69,11 @@ After completing the above steps, if your project directory contains the followi
 *   [ ] Folder contains corresponding `.pak`, `.ucas`, and `.utoc` files.
 
 ### 2. Loader Environment (UE4SS)
-*   [ ] `UE4SS_For_More_Skins_Mod/` folder exists immediately after cloning the project.
-*   [ ] Contains core customized components: `dwmapi.dll`, `UE4SS.dll`, `UE4SS-settings.ini`.
-*   [ ] See [`UE4SS_VERSION.md`](/UE4SS_For_More_Skins_Mod/UE4SS_VERSION.md) for specific version traceability information.
+*   [ ] The game's `EnderLilies/Binaries/Win64/` folder contains `dwmapi.dll` and `ue4ss/UE4SS.dll`.
+*   [ ] Copy `SwitchSkinMod`, `ParticleSystemManager` and `AbilitiesMod` from [`Mods/`](../Mods/) to `Win64/ue4ss/Mods/`. Keep the `enabled.txt` in each folder.
+*   [ ] Copy the newly built `LogicMods/` folder into `EnderLilies/Content/Paks/`. Press `Alt + 8` in gameplay to switch to Christmas Lily.
+
+> `BPModLoaderMod` looks for a `ModActor` in every `.pak`. You can ignore `ModClass ... is not valid` messages for `Chunk3_0_P` and `Chunk4_0_P` only. These packages contain the data table and skill assets. Check that the main package logs `Actor: ModActor_C`.
 
 ### 3. Data Validation (DataTable)
 *   [ ] `Content/_Zenith/Gameplay/Data/DT_SpineData_p0000.uasset` has been automatically updated based on `ExtendSkins` content.
